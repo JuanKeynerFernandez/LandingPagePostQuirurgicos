@@ -76,7 +76,7 @@ export interface CourseModule {
   result: string;
 }
 
-export interface Instructor {
+export interface Mentor {
   name: string | null;
   role: string | null;
   highlights: string[];
@@ -110,7 +110,7 @@ export interface Course {
   method: SectionCopy & { steps: MethodStep[]; quote: string; cta: string };
   modules: SectionCopy & { items: CourseModule[]; cta: string };
   audience: SectionCopy & { for: ChecklistCard; notFor: ChecklistCard; patientNote: string };
-  instructors: SectionCopy & { people: Instructor[] };
+  mentors: SectionCopy & { people: Mentor[] };
   details: SectionCopy & { items: DetailItem[]; cta: string };
   bonuses: { confirmed: boolean; title: string; items: string[] };
   certification: { title: string; description: string } | null;

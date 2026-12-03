@@ -9,7 +9,7 @@ export const course: Course = {
     secondaryCta: 'Ver los módulos',
     highlights: ['Más de 15 años de experiencia', '10 módulos', 'Método P.R.O.P.Ó.S.I.T.O'],
     image: 'images/hero.jpg',
-    imageAlt: 'Flor Milena Hincapié, instructora del curso Posquirúrgicos con Propósito',
+    imageAlt: 'Flor Milena Hincapié, mentora del curso Posquirúrgicos con Propósito',
     quote: 'No todo tejido duro es fibrosis.',
   },
 
@@ -223,8 +223,8 @@ export const course: Course = {
       '¿Eres paciente y buscas un drenaje posquirúrgico? Este curso es una formación para esteticistas y auxiliares de enfermería. Sigue siempre las indicaciones de tu cirujano.',
   },
 
-  instructors: {
-    eyebrow: 'Conoce a tu instructora',
+  mentors: {
+    eyebrow: 'Conoce a tu mentora',
     title: 'Aprende de la *experiencia*',
     intro: 'Comprende cada proceso y transforma tu manera de trabajar los posquirúrgicos.',
     people: [
@@ -245,7 +245,7 @@ export const course: Course = {
         ],
         quote:
           'Más de 15 años acompañando procesos de recuperación. Hoy transformo mi experiencia en conocimiento para formar profesionales que trabajan con propósito.',
-        photo: 'images/instructora.jpg',
+        photo: 'images/mentora.jpg',
       },
     ],
   },

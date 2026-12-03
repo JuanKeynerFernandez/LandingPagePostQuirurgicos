@@ -45,7 +45,7 @@ public/                  Archivos que se publican tal cual
 src/
   assets/
     brand/               Logo (logo.png)
-    images/              Fotos (hero.jpg, instructora.jpg)
+    images/              Fotos (hero.jpg, mentora.jpg)
   components/            Una sección de la landing por archivo
     ui/                  Piezas reutilizables: botón de WhatsApp, sección, íconos
   data/
@@ -69,7 +69,7 @@ Todo el contenido está en `src/data/`. No hace falta tocar los componentes.
 | Redes sociales | `site.ts` | `social` |
 | Título y descripción para Google y redes | `site.ts` | `title`, `description` |
 | Textos del hero, dolores, método y módulos | `course.ts` | `hero`, `pains`, `method`, `modules` |
-| Datos de la instructora | `course.ts` | `instructors.people` |
+| Datos de la mentora | `course.ts` | `mentors.people` |
 | Modalidad, fechas, duración e inversión | `course.ts` | `details.items[].value` |
 | Preguntas frecuentes | `course.ts` | `faq.items` |
 
@@ -81,7 +81,7 @@ Reglas:
 - **Bonos:** se muestran solo si `bonuses.confirmed` es `true`.
 - **Certificación:** se muestra solo si `certification` deja de ser `null`.
 - **Testimonios:** la sección aparece sola cuando `testimonials.items` tiene al menos uno. Usa solo testimonios reales.
-- **Varias instructoras:** agrega otro objeto a `instructors.people`.
+- **Varias mentoras:** agrega otro objeto a `mentors.people`.
 
 ## Imágenes
 
@@ -91,11 +91,11 @@ Coloca los archivos con estos nombres. Astro los optimiza (WebP y varios tamaño
 |---|---|---|
 | Logo | `src/assets/brand/logo.png` | PNG con fondo transparente, al menos 88 px de alto |
 | Foto principal | `src/assets/images/hero.jpg` | Vertical 4:5, al menos 900 px de ancho |
-| Foto de la instructora | `src/assets/images/instructora.jpg` | Vertical 4:5, al menos 640 px de ancho |
+| Foto de la mentora | `src/assets/images/mentora.jpg` | Vertical 4:5, al menos 640 px de ancho |
 | Imagen para redes | `public/og-image.png` | 1200 × 630 px. La actual es provisional |
 | Favicon | `public/favicon.svg` y `public/apple-touch-icon.png` | Reemplázalos cuando el logo esté listo |
 
-Para usar otro nombre de archivo, cambia la ruta en `site.ts` (`logo`) o en `course.ts` (`hero.image`, `instructors.people[].photo`).
+Para usar otro nombre de archivo, cambia la ruta en `site.ts` (`logo`) o en `course.ts` (`hero.image`, `mentors.people[].photo`).
 
 Evita fotos de cirugías y de antes y después: Meta revisa la landing y puede rechazar los anuncios.
 
@@ -148,8 +148,8 @@ La versión de Node se toma de `.node-version`. Las cabeceras de seguridad y cac
 ### Contenido
 
 - [ ] Número de WhatsApp en `site.ts`.
-- [ ] Logo, foto principal y foto de la instructora en `src/assets/`.
-- [ ] Nombre, profesión y biografía reales de la instructora.
+- [ ] Logo y foto principal en `src/assets/`.
+- [x] Nombre, profesión, biografía y foto de la mentora.
 - [ ] Modalidad, fechas, duración e inversión confirmadas, o el texto que invita a escribir por WhatsApp.
 - [ ] Bonos y certificación activados solo si están confirmados.
 - [ ] Responsable y correo de contacto en `site.ts` (`legal`).

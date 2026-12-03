@@ -5,20 +5,15 @@ import { findImage } from '../lib/images';
 import Icon from './ui/Icon.astro';
 import Section from './ui/Section.astro';
 
-const { instructors } = course;
+const { mentors } = course;
 
-const people = instructors.people.map((person) => ({
+const people = mentors.people.map((person) => ({
   ...person,
   image: findImage(person.photo),
 }));
 ---
 
-<Section
-  id="instructora"
-  eyebrow={instructors.eyebrow}
-  title={instructors.title}
-  intro={instructors.intro}
->
+<Section id="mentora" eyebrow={mentors.eyebrow} title={mentors.title} intro={mentors.intro}>
   <div class="people">
     {
       people.map((person) => (
@@ -27,19 +22,19 @@ const people = instructors.people.map((person) => ({
             {person.image ? (
               <Image
                 src={person.image}
-                alt={person.name ?? 'Instructora del curso'}
+                alt={person.name ?? 'Mentora del curso'}
                 widths={[320, 480, 640]}
                 sizes="(min-width: 860px) 360px, 80vw"
               />
             ) : (
-              <span class="pending">Pendiente: foto de la instructora</span>
+              <span class="pending">Pendiente: foto de la mentora</span>
             )}
           </div>
 
           <div class="person__content">
             <header class="person__header">
               <h3 class="person__name">
-                {person.name ?? <span class="pending">Pendiente: nombre de la instructora</span>}
+                {person.name ?? <span class="pending">Pendiente: nombre de la mentora</span>}
               </h3>
               <p class="person__role">
                 {person.role ?? <span class="pending">Pendiente: profesión y experiencia</span>}
