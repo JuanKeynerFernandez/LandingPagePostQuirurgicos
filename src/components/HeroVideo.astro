@@ -1,0 +1,140 @@
+---
+import { youtubeEmbedUrl, type YouTubeVideo } from '../lib/youtube';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  video: YouTubeVideo;
+  title: string;
+}
+
+const { video, title } = Astro.props;
+---
+
+<div class:list={['video', { 'video--vertical': video.vertical }]} data-video>
+  <div class="video__frame" data-video-frame>
+    <div class="video__player">
+      <iframe
+        src={youtubeEmbedUrl(video.id)}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <button type="button" class="video__close" aria-label="Cerrar video" data-video-close>
+        <Icon name="x" size={16} />
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const video = document.querySelector<HTMLElement>('[data-video]');
+  const frame = video?.querySelector<HTMLElement>('[data-video-frame]');
+  const iframe = video?.querySelector('iframe');
+  const close = video?.querySelector('[data-video-close]');
+
+  if (video && frame && iframe && close) {
+    let dismissed = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          video.toggleAttribute('data-floating', !entry.isIntersecting && !dismissed);
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(frame);
+
+    close.addEventListener('click', () => {
+      dismissed = true;
+      video.removeAttribute('data-floating');
+      iframe.src = iframe.src.replace('autoplay=1', 'autoplay=0');
+    });
+  }
+</script>
+
+<style>
+  .video__frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video--vertical .video__frame {
+    width: min(100%, calc(55vh * 9 / 16));
+    width: min(100%, calc(55svh * 9 / 16));
+    margin-inline: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .video__player {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--aqua-950);
+    box-shadow: var(--shadow);
+  }
+
+  .video__player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video__close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    display: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(7 42 39 / 0.85);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .video[data-floating] .video__player {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+    z-index: 60;
+    width: 15rem;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    animation: video-float-in 0.25s ease;
+  }
+
+  .video--vertical[data-floating] .video__player {
+    width: 7.5rem;
+    aspect-ratio: 9 / 16;
+  }
+
+  .video[data-floating] .video__close {
+    display: grid;
+  }
+
+  @keyframes video-float-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .video[data-floating] .video__player {
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 22rem;
+    }
+
+    .video--vertical[data-floating] .video__player {
+      width: 10rem;
+    }
+  }
+</style>

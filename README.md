@@ -69,6 +69,7 @@ Todo el contenido está en `src/data/`. No hace falta tocar los componentes.
 | Redes sociales | `site.ts` | `social` |
 | Título y descripción para Google y redes | `site.ts` | `title`, `description` |
 | Textos del hero, dolores, método y módulos | `course.ts` | `hero`, `pains`, `method`, `modules` |
+| Video de YouTube del hero | `course.ts` | `hero.video.url` |
 | Datos de la mentora | `course.ts` | `mentors.people` |
 | Modalidad, fechas, duración e inversión | `course.ts` | `details.items[].value` |
 | Preguntas frecuentes | `course.ts` | `faq.items` |
@@ -82,6 +83,16 @@ Reglas:
 - **Certificación:** se muestra solo si `certification` deja de ser `null`.
 - **Testimonios:** la sección aparece sola cuando `testimonials.items` tiene al menos uno. Usa solo testimonios reales.
 - **Varias mentoras:** agrega otro objeto a `mentors.people`.
+
+### Video del hero
+
+- Pega el enlace de YouTube en `hero.video.url`. Acepta enlaces `youtube.com/watch?v=…`, `youtu.be/…` y `youtube.com/shorts/…`.
+- El video ocupa el lugar principal del hero: en el celular aparece primero, arriba del título.
+- Se reproduce solo y **sin sonido**, porque los navegadores bloquean la reproducción automática con sonido. La persona activa el sonido con el botón de YouTube.
+- Al bajar por la página, el video sigue reproduciéndose en un reproductor pequeño en la esquina inferior derecha. La persona puede cerrarlo con la ✕.
+- Los enlaces de Shorts se muestran en formato vertical; los demás, en horizontal. Con un video vertical, la barra de WhatsApp del celular se muestra desde el inicio, porque el botón del hero queda más abajo.
+- Con `url: null` el hero vuelve a mostrar el arco con la foto o el diseño decorativo.
+- Un enlace mal copiado detiene la compilación con el mensaje «Enlace de YouTube no válido».
 
 ## Imágenes
 

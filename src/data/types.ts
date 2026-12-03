@@ -55,6 +55,10 @@ export interface Hero {
   cta: string;
   secondaryCta: string;
   highlights: string[];
+  video: {
+    url: string | null;
+    title: string;
+  };
   image: string;
   imageAlt: string;
   quote: string;

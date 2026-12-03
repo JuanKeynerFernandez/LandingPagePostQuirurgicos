@@ -3,15 +3,23 @@ import { Image } from 'astro:assets';
 import { course } from '../data/course';
 import { findImage } from '../lib/images';
 import { emphasize } from '../lib/text';
+import { parseYouTube } from '../lib/youtube';
+import HeroVideo from './HeroVideo.astro';
 import FlowArt from './ui/FlowArt.astro';
 import Icon from './ui/Icon.astro';
 import WhatsAppButton from './ui/WhatsAppButton.astro';
 
 const { hero } = course;
+const video = parseYouTube(hero.video.url);
 const image = findImage(hero.image);
 ---
 
-<section id="inicio" class="hero" aria-labelledby="hero-titulo" data-hide-sticky>
+<section
+  id="inicio"
+  class:list={['hero', { 'hero--video': video, 'hero--video-vertical': video?.vertical }]}
+  aria-labelledby="hero-titulo"
+  data-hide-sticky={!video?.vertical}
+>
   <div class="container hero__grid">
     <div class="hero__content">
       <p class="eyebrow">{hero.eyebrow}</p>
@@ -41,23 +49,29 @@ const image = findImage(hero.image);
     </div>
 
     <div class="hero__visual">
-      <div class="hero__arch">
-        {
-          image ? (
-            <Image
-              src={image}
-              alt={hero.imageAlt}
-              widths={[360, 540, 720, 900]}
-              sizes="(min-width: 960px) 440px, 82vw"
-              class="hero__photo"
-              priority
-            />
-          ) : (
-            <FlowArt />
-          )
-        }
-      </div>
-      <p class="hero__quote">“{hero.quote}”</p>
+      {
+        video ? (
+          <HeroVideo video={video} title={hero.video.title} />
+        ) : (
+          <>
+            <div class="hero__arch">
+              {image ? (
+                <Image
+                  src={image}
+                  alt={hero.imageAlt}
+                  widths={[360, 540, 720, 900]}
+                  sizes="(min-width: 960px) 440px, 82vw"
+                  class="hero__photo"
+                  priority
+                />
+              ) : (
+                <FlowArt />
+              )}
+            </div>
+            <p class="hero__quote">“{hero.quote}”</p>
+          </>
+        )
+      }
     </div>
   </div>
 </section>
@@ -189,6 +203,15 @@ const image = findImage(hero.image);
     color: var(--aqua-900);
   }
 
+  .hero--video {
+    padding-top: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .hero--video .hero__visual {
+    order: -1;
+    width: 100%;
+  }
+
   @media (min-width: 560px) {
     .hero__actions {
       flex-direction: row;
@@ -210,6 +233,19 @@ const image = findImage(hero.image);
       left: -2.5rem;
       max-width: 16rem;
       font-size: 1.25rem;
+    }
+
+    .hero--video .hero__grid {
+      grid-template-columns: 1fr 1.1fr;
+    }
+
+    .hero--video-vertical .hero__grid {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+
+    .hero--video .hero__visual {
+      order: 0;
+      width: 100%;
     }
   }
 </style>

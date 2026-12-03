@@ -8,6 +8,10 @@ export const course: Course = {
     cta: 'Quiero más información',
     secondaryCta: 'Ver los módulos',
     highlights: ['Más de 15 años de experiencia', '10 módulos', 'Método P.R.O.P.Ó.S.I.T.O'],
+    video: {
+      url: null,
+      title: 'Video de presentación del curso Posquirúrgicos con Propósito',
+    },
     image: 'images/hero.jpg',
     imageAlt: 'Flor Milena Hincapié, mentora del curso Posquirúrgicos con Propósito',
     quote: 'No todo tejido duro es fibrosis.',
