@@ -4,6 +4,7 @@ export type IconName =
   | 'x'
   | 'plus'
   | 'arrow-down'
+  | 'play'
   | 'calendar'
   | 'clock'
   | 'monitor'
@@ -58,7 +59,7 @@ export interface Hero {
   video: {
     url: string | null;
     title: string;
-  };
+  } | null;
   image: string;
   imageAlt: string;
   quote: string;

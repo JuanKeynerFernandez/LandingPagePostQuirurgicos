@@ -91,7 +91,8 @@ Reglas:
 - Se reproduce solo y **sin sonido**, porque los navegadores bloquean la reproducción automática con sonido. La persona activa el sonido con el botón de YouTube.
 - Al bajar por la página, el video sigue reproduciéndose en un reproductor pequeño en la esquina inferior derecha. La persona puede cerrarlo con la ✕.
 - Los enlaces de Shorts se muestran en formato vertical; los demás, en horizontal. Con un video vertical, la barra de WhatsApp del celular se muestra desde el inicio, porque el botón del hero queda más abajo.
-- Con `url: null` el hero vuelve a mostrar el arco con la foto o el diseño decorativo.
+- Con `url: null` se ve un recuadro «Pendiente» en el lugar del video, para ubicarlo mientras llega el enlace.
+- Con `video: null` el hero vuelve a mostrar el arco con la foto o el diseño decorativo.
 - Un enlace mal copiado detiene la compilación con el mensaje «Enlace de YouTube no válido».
 
 ## Imágenes

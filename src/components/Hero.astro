@@ -10,13 +10,13 @@ import Icon from './ui/Icon.astro';
 import WhatsAppButton from './ui/WhatsAppButton.astro';
 
 const { hero } = course;
-const video = parseYouTube(hero.video.url);
+const video = hero.video ? parseYouTube(hero.video.url) : undefined;
 const image = findImage(hero.image);
 ---
 
 <section
   id="inicio"
-  class:list={['hero', { 'hero--video': video, 'hero--video-vertical': video?.vertical }]}
+  class:list={['hero', { 'hero--video': hero.video, 'hero--video-vertical': video?.vertical }]}
   aria-labelledby="hero-titulo"
   data-hide-sticky={!video?.vertical}
 >
@@ -50,7 +50,7 @@ const image = findImage(hero.image);
 
     <div class="hero__visual">
       {
-        video ? (
+        hero.video ? (
           <HeroVideo video={video} title={hero.video.title} />
         ) : (
           <>
