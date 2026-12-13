@@ -13,7 +13,7 @@ export const site: Site = {
   logo: 'brand/logo.png',
   ogImage: '/og-image.png',
   whatsapp: {
-    phone: null,
+    phone: '+57 305 455 7046',
     messages: {
       info: `Hola, quiero más información sobre el curso ${courseName}.`,
       enroll: `Hola, quiero inscribirme en el curso ${courseName}.`,

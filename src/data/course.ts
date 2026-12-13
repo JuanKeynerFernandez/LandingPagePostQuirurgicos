@@ -9,8 +9,8 @@ export const course: Course = {
     secondaryCta: 'Ver los módulos',
     highlights: ['Más de 15 años de experiencia', '10 módulos', 'Método P.R.O.P.Ó.S.I.T.O'],
     video: {
-      url: null,
-      title: 'Video de presentación del curso Posquirúrgicos con Propósito',
+      url: 'https://youtu.be/Zg-wslzQzfA',
+      title: 'Clase de prueba: 3 aspectos antes de cualquier intervención — Posquirúrgicos con Propósito',
     },
     image: 'images/hero.jpg',
     imageAlt: 'Flor Milena Hincapié, mentora del curso Posquirúrgicos con Propósito',
